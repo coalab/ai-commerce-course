@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쇼핑몰 하나로 여러 판매채널 운영하기 | COALAB</title>
+<style>
+:root{--ink:#172c25;--muted:#50675e;--green:#176747;--green2:#0f5036;--light:#e8f3ec;--border:#d5e4da;--paper:#fff;--bg:#f5f8f5;--amber:#8a4c0e;--amberbg:#fff4dc;--nav:250px;--shadow:0 12px 32px #183b2810}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:25px} body{margin:0;font-family:system-ui,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.72;font-size:16px} a{color:#116746;text-underline-offset:3px} a:hover{color:#0a4730} button,a{touch-action:manipulation} button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #dfac50;outline-offset:3px}
+aside{width:var(--nav);position:fixed;inset:0 auto 0 0;background:#153d2d;color:#ecf8f0;padding:25px 18px;overflow:auto;z-index:10}.brand{font-size:20px;letter-spacing:.1em;font-weight:850}.side-label{font-size:13px;color:#c1dbc9;margin:5px 0 25px}.side-nav a{display:block;color:#e1f3e7;text-decoration:none;font-size:14px;padding:9px 12px;border-radius:8px;margin:3px 0}.side-nav a:hover,.side-nav a.active{background:#ffffff1b;color:white}.side-nav small{display:block;color:#bad7c2;font-size:11px}.progress{margin:24px 8px 12px;font-size:12px;color:#d0e6d5}.track{height:7px;border-radius:9px;background:#ffffff2b;overflow:hidden;margin-top:8px}.track div{height:100%;width:0;background:#ace0ab;transition:width .2s}.print{margin:14px 8px;background:transparent;color:white;border:1px solid #a5cbb2;padding:8px 12px;border-radius:8px;cursor:pointer}.menu{display:none}
+main{margin-left:var(--nav);max-width:1450px;padding:34px 42px 55px}.hero{background:#174a34;color:white;padding:44px 42px;border-radius:22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff25;border-radius:50%;right:-105px;top:-105px;pointer-events:none}.hero .meta{color:#cfead8;font-size:14px;font-weight:650;letter-spacing:.04em}.hero h1{font-size:clamp(29px,4vw,48px);line-height:1.24;letter-spacing:-.045em;margin:13px 0 9px;max-width:760px}.hero p{margin:0;max-width:750px;color:#e3f2e7;font-size:17px}.hero .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.hero .actions a{background:white;color:var(--green2);text-decoration:none;padding:10px 17px;border-radius:9px;font-weight:750;font-size:14px}.hero .actions a.secondary{background:transparent;border:1px solid #ffffff70;color:white}
+section{background:var(--paper);border:1px solid var(--border);border-radius:17px;padding:28px 34px;margin-top:25px;box-shadow:var(--shadow)} h2{font-size:25px;letter-spacing:-.035em;line-height:1.4;margin:6px 0 17px} h3{font-size:18px;line-height:1.45;margin:21px 0 9px} h4{margin:16px 0 6px} p{margin:8px 0 12px}.eyebrow{font-size:13px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.02em}.lead{color:var(--muted);margin-top:-5px}.note,.warn,.teacher,.fallback{border-radius:9px;background:var(--light);padding:13px 16px;margin:14px 0;border-left:4px solid #38885a}.warn{background:var(--amberbg);border-color:#cd9b45;color:#66410d}.teacher{background:#f0f4f8;border-color:#6c8da6;color:#284455}.fallback{background:#f5f5f7;border-color:#818898}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{border:1px solid var(--border);padding:16px;border-radius:11px;background:#fafffa}.tile strong{display:block;margin-bottom:5px}.tile p{margin:0;font-size:14px;color:var(--muted)}.flow{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:18px 0}.flow .node{border:1px solid var(--border);border-radius:11px;text-align:center;padding:15px 20px;background:#f1f7f2;min-width:145px}.node b{display:block}.node small{color:var(--muted)}.flow .arrow{font-size:24px;color:var(--green)}.links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.links a{display:inline-flex;align-items:center;gap:6px;border:1px solid #9cc5aa;background:#f0f8f1;border-radius:8px;padding:8px 11px;text-decoration:none;font-weight:700;font-size:14px}.links a:after{content:"↗";font-size:12px}.links a:hover{background:#d9efdf}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}th{background:#e4f0e7;color:#1e4e36;font-weight:800}tbody tr:nth-child(even){background:#f7faf7}ol,ul{padding-left:23px;margin:10px 0 15px}li{margin:5px 0}.steps{list-style:none;counter-reset:step;padding:0}.steps li{counter-increment:step;position:relative;padding:5px 0 7px 39px;margin:0}.steps li:before{content:counter(step);position:absolute;left:0;top:5px;width:26px;height:26px;line-height:26px;border-radius:50%;background:#d9eddf;color:#205c3e;text-align:center;font-size:13px;font-weight:bold}.steps b{font-weight:750}.prompt{border:1px solid #b5d1bb;border-radius:11px;overflow:hidden;margin:12px 0 18px;background:#f5faf6}.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;background:#deeee2;font-weight:800;font-size:14px;color:#224d36}.copy{border:1px solid #3b7a56;background:white;color:#176747;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}.copy:hover{background:#ebf8ed}.prompt pre{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;font-size:14px;line-height:1.7}.checklist{list-style:none;padding:0}.checklist label{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;cursor:pointer}.checklist input{margin-top:6px;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}.checklist input:checked+span{color:#487255;text-decoration:line-through}.route{font-family:inherit;background:#edf4ef;border:1px solid #d5e7da;border-radius:7px;padding:9px 12px;font-size:14px;font-weight:650;margin:10px 0}.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:#e0f0e4;border-radius:4px;padding:3px 7px;color:#245b3b;font-size:12px;font-weight:750}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pane{border:1px solid var(--border);border-radius:10px;padding:15px}.pane h3{margin-top:0}.footer{text-align:center;margin:28px 0 0;color:var(--muted);font-size:13px}.reference li{margin:7px 0}.nowrap{white-space:nowrap}
+@media(max-width:960px){:root{--nav:210px}main{padding:23px}.hero{padding:32px 24px}section{padding:24px}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){aside{position:static;width:100%;padding:18px}.brand{font-size:18px}.side-label{margin:0 0 8px}.side-nav{display:flex;overflow:auto;gap:5px}.side-nav a{flex:0 0 auto;white-space:nowrap;padding:8px}.side-nav small,.progress,.print{display:none}main{margin:0;padding:13px}.hero{padding:28px 20px;border-radius:14px}.hero h1{font-size:31px}section{padding:19px 16px;margin-top:15px;border-radius:12px}.grid,.pair,.tiles{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}.flow{flex-direction:column}.flow .node{width:100%}h2{font-size:22px}table{min-width:510px}.prompt pre{font-size:13px}}
+@media print{aside,.copy,.hero .actions,.print{display:none}main{margin:0;padding:0;max-width:none}.hero{background:white;color:#163c2d;border:1px solid #aaa;padding:20px}.hero p,.hero .meta{color:#333}section{box-shadow:none;break-inside:auto;margin:15px 0;padding:16px;border-color:#aaa}.prompt,.note,.warn,.links{break-inside:avoid}.links a{font-size:12px}.links a:after{content:" (" attr(href) ")";word-break:break-all;font-weight:400}.footer{margin-top:15px}}
+</style>
+</head>
+<body>
+<aside aria-label="교재 메뉴">
+<div class="brand">COALAB</div><div class="side-label">소상공인 AI 업무 자동화 · 120분</div>
+<nav class="side-nav">
+<a href="#overview">수업 개요<small>준비 및 학습 목표</small></a>
+<a href="#step1">1. 운영 구조<small>00–10분</small></a>
+<a href="#step2">2. 카페24 개설<small>10–30분</small></a>
+<a href="#step3">3. 판매채널 연동<small>30–55분</small></a>
+<a href="#step4">4. 상품 분석·등록 문서<small>55–75분</small></a>
+<a href="#step5">5. 이미지·홍보 콘텐츠<small>75–90분</small></a>
+<a href="#step6">6. Claude 크롬 자동화<small>90–105분</small></a>
+<a href="#step7">7. 상품 연동·도메인<small>105–115분</small></a>
+<a href="#step8">8. 최종 점검<small>115–120분</small></a>
+<a href="#resources">공식 사이트 모음</a>
+</nav>
+<div class="progress"><span id="progressText">실습 완료 0 / 0</span><div class="track"><div id="progressBar"></div></div></div>
+<button class="print" type="button" onclick="window.print()">교재 인쇄 / PDF 저장</button>
+</aside>
+<main>
+<header class="hero">
+<div class="meta">COALAB · 2026년 12월 20일 · 실습 120분</div>
+<h1>쇼핑몰 하나로<br>여러 판매채널 운영하기</h1>
+<p>카페24와 마켓플러스를 활용한 스마트스토어·쿠팡 연동, Claude를 이용한 상품 콘텐츠 제작과 반복 업무 자동화</p>
+<div class="actions"><a href="#step1">수업 시작</a><a class="secondary" href="#resources">필수 사이트 열기</a><a class="secondary" href="#step8">결과물 체크리스트</a></div>
+</header>
+<section id="overview">
+<div class="eyebrow">수업 개요</div><h2>오늘 완성할 결과물</h2>
+<div class="tiles"><div class="tile"><strong>나만의 자사몰</strong><p>카페24 기본 쇼핑몰, 브랜드명·카테고리·디자인 설정</p></div><div class="tile"><strong>상품 콘텐츠 1세트</strong><p>상품명, 상세 설명, 상품 이미지, 홍보 게시글</p></div><div class="tile"><strong>판매채널 운영 계획</strong><p>스마트스토어·쿠팡의 연동 또는 모의 연동 점검표</p></div></div>
+<h3>준비물 및 사전 확인</h3>
+<ul><li>PC 또는 노트북, Google Chrome, 카페24 계정(가입 시 본인 인증 및 실제 사업자 명의 확인)</li><li>실제 사업자라면 기존 스마트스토어 또는 쿠팡 WING 판매자 계정, 본인 상품 사진 1~3장, 상품 정보(가격·재고·규격·배송·반품 정책)</li><li>Claude 계정. Chrome 확장 프로그램은 공식 안내상 유료 플랜이 필요하므로 강사 시연을 준비한다. 무료 이용자는 Claude 채팅과 수동 복사·입력으로 대체한다.</li><li>판매자 계정이나 사업자 정보가 없는 수강생은 아래 실습용 가상 상품으로 연습하고 실제 판매 공개·입점·결제는 하지 않는다.</li></ul>
+<div class="links"><a href="https://www.cafe24.com/" target="_blank" rel="noopener">카페24</a><a href="https://eclogin.cafe24.com/" target="_blank" rel="noopener">쇼핑몰 관리자</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude 채팅</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a></div>
+<h3>120분 운영표</h3>
+<div class="table-wrap"><table><thead><tr><th>시간</th><th>주제</th><th>강사 시연 및 수강생 실습</th><th>결과물</th></tr></thead><tbody>
+<tr><td class="nowrap">00–10분 (10)</td><td>판매채널 구조</td><td>중복 관리 문제와 자사몰 중심 운영</td><td>나의 판매채널 선택</td></tr>
+<tr><td>10–30분 (20)</td><td>카페24 개설</td><td>무료 기본몰, 브랜드명·디자인·카테고리</td><td>기본몰 미리보기</td></tr>
+<tr><td>30–55분 (25)</td><td>마켓플러스 연동</td><td>네이버·쿠팡 인증, 상품 가져오기/매칭</td><td>연결 확인 또는 모의 계획</td></tr>
+<tr><td>55–75분 (20)</td><td>Claude 콘텐츠</td><td>상품 분석, 검색 친화 상품명, 상세페이지</td><td>등록용 상품 원고</td></tr>
+<tr><td>75–90분 (15)</td><td>생성형 AI 이미지</td><td>실제 사진 활용, Canva 편집, 홍보 문구</td><td>대표 이미지 1장+게시글</td></tr>
+<tr><td>90–105분 (15)</td><td>브라우저 업무 자동화</td><td>Claude 확장 설치 확인, 읽기·초안 입력</td><td>검수 체크리스트</td></tr>
+<tr><td>105–115분 (10)</td><td>연동/도메인 검증</td><td>한 상품으로 검증, 도메인 연결 안내</td><td>운영 전 점검표</td></tr>
+<tr><td>115–120분 (5)</td><td>공유 및 마무리</td><td>완성 화면과 자동화 방법 한 가지 발표</td><td>최종 결과물</td></tr>
+</tbody></table></div>
+<div class="teacher"><strong>강사 사전 준비:</strong> 카페24 데모 몰 로그인, 상품 한 개(비공개 또는 비판매) 준비, 가능하면 기존 판매자 계정의 연동 화면을 사전 확인. 인증·심사·도메인 전파 시간이 수업 시간보다 길 수 있으므로 실제 연결은 시연 중심으로 진행한다.</div>
+</section>
+
+<section id="step1">
+<div class="eyebrow">01 · 00–10분</div><h2>하나의 자사몰, 여러 판매채널</h2>
+<p>상품을 각 판매처에 따로 등록하면 수정·재고·주문 확인이 반복됩니다. 카페24의 자사몰을 관리 중심으로 삼고 마켓플러스로 판매자 계정을 연결하면 지원되는 기능을 통합할 수 있습니다.</p>
+<div class="flow"><div class="node"><b>카페24 자사몰</b><small>상품·가격·재고·주문</small></div><span class="arrow">⇄</span><div class="node"><b>마켓플러스</b><small>계정·상품·주문 연동</small></div><span class="arrow">⇄</span><div class="node"><b>스마트스토어 / 쿠팡</b><small>각 채널 판매·구매</small></div></div>
+<div class="pair"><div class="pane"><h3>카페24 방식</h3><ul><li>관리 화면과 호스팅 기본 제공</li><li>카페24 기본 디자인 또는 테마 활용</li><li>기존 시장 상품 가져오기 및 매칭</li><li>지원되는 판매채널 통합 운영</li></ul></div><div class="pane"><h3>직접 개발 방식</h3><ul><li>Claude Code로 자유로운 UI 구현</li><li>API 인증, 서버, 보안, 배포 직접 구성</li><li>네이버 커머스 API 호출 IP 등록 필요</li><li>자유도가 높지만 운영 부담도 증가</li></ul></div></div>
+<div class="note"><strong>오늘의 선택:</strong> 개발 경험이 적은 소상공인 기준으로 카페24를 중심으로 실습합니다. 자사몰을 만들면 스마트스토어·쿠팡이 자동 개설되는 것은 아니며 각 판매채널의 입점과 권한 설정이 먼저 필요합니다.</div>
+<div class="links"><a href="https://support.cafe24.com/hc/ko/articles/13440374987289" target="_blank" rel="noopener">카페24 마켓계정 관리 공식 가이드</a><a href="https://apicenter.commerce.naver.com/ko" target="_blank" rel="noopener">네이버 커머스 API센터(직접 개발 비교)</a></div>
+<h3>아이스브레이크 (3분)</h3><p>내가 팔고 싶은 상품 한 가지와 판매하고 싶은 채널을 선택해 발표합니다. 예: 수제청 → 자사몰 + 스마트스토어 / 교육 교구 → 자사몰 + 쿠팡.</p>
+<ul class="checklist"><li><label><input data-check="c1" type="checkbox"><span>내 상품과 운영할 판매채널을 정했다.</span></label></li></ul>
+</section>
+
+<section id="step2">
+<div class="eyebrow">02 · 10–30분</div><h2>카페24 무료 기본 쇼핑몰 개설</h2>
+<div class="links"><a href="https://www.cafe24.com/" target="_blank" rel="noopener">카페24 쇼핑몰 시작</a><a href="https://eclogin.cafe24.com/" target="_blank" rel="noopener">쇼핑몰 관리자 로그인</a><a href="https://support.cafe24.com/hc/ko/articles/7668252096793" target="_blank" rel="noopener">쇼핑몰 시작 공식 매뉴얼</a><a href="https://d.cafe24.com/" target="_blank" rel="noopener">디자인센터</a></div>
+<h3>실습 1. 기본몰 만들기 (8분)</h3>
+<ol class="steps"><li>카페24 접속 후 쇼핑몰 만들기/시작하기 메뉴를 선택한다.</li><li>약관과 명의를 확인하고 본인 인증을 진행한다. 기존 계정이 있으면 로그인한다.</li><li>쇼핑몰 이름을 정하고 기본 제공 쇼핑몰 주소 및 관리자 화면을 확인한다.</li><li>관리자 화면에서 PC·모바일 쇼핑몰 미리보기를 실행한다.</li></ol>
+<h3>실습 2. 브랜드 기본 설정 (12분)</h3>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>실습용 예시</th><th>나의 설정</th></tr></thead><tbody><tr><td>쇼핑몰명</td><td>COALAB AI 클래스 마켓 (예시)</td><td>직접 작성</td></tr><tr><td>카테고리</td><td>교육 키트 / 교재 / 체험 프로그램</td><td>2~3개 작성</td></tr><tr><td>브랜드 톤</td><td>초록, 흰색 / 친근하고 신뢰감 있게</td><td>색상 2개 선택</td></tr><tr><td>대표 문구</td><td>배움이 일상이 되는 AI 교육</td><td>한 줄 작성</td></tr><tr><td>상품</td><td>가상 실습 노트 세트</td><td>실제 또는 가상 1개</td></tr></tbody></table></div>
+<ol class="steps"><li>관리자에서 쇼핑몰 설정 및 기본 정보를 확인한다. 실제 영업용 정보는 정확하게 입력한다.</li><li>디자인 메뉴에서 기본 제공 테마를 선택하고 로고·배너·색상·메뉴를 가능한 범위에서 조정한다.</li><li>상품 분류(카테고리)를 2~3개 만든다. 상품은 아직 비공개 상태로 준비한다.</li><li>미리보기에서 PC와 모바일의 메뉴, 배너, 가독성을 확인한다.</li></ol>
+<div class="warn"><strong>비용 및 판매 공개:</strong> 기본 쇼핑몰 생성과 기본 기능은 무료 이용이 가능하나 유료 디자인, 부가서비스, 도메인 구매, 결제·판매 수수료 등이 발생할 수 있습니다. 수업에서 유료 구매나 실제 결제 신청을 강제하지 않습니다. 운영 전 사업자·통신판매 관련 요건, 결제/배송/반품 정책도 확인해야 합니다.</div>
+<div class="fallback"><strong>대체 실습:</strong> 가입·본인 인증이 지연되면 강사 데모 화면을 따라가며 브랜드명·색상·카테고리만 기록하고 종료 후 개설합니다.</div>
+<ul class="checklist"><li><label><input data-check="c2" type="checkbox"><span>쇼핑몰 관리자 또는 강사 데모 화면을 열었다.</span></label></li><li><label><input data-check="c3" type="checkbox"><span>브랜드명, 색상, 카테고리를 정했다.</span></label></li></ul>
+</section>
+
+<section id="step3">
+<div class="eyebrow">03 · 30–55분</div><h2>마켓플러스에서 스마트스토어·쿠팡 연동</h2>
+<p class="route">카페24 관리자 → 마켓플러스 → 기본 → 계정관리 → 마켓 계정 관리 → 마켓 계정 등록</p>
+<div class="links"><a href="https://support.cafe24.com/hc/ko/articles/13440374987289" target="_blank" rel="noopener">마켓 계정 관리</a><a href="https://support.cafe24.com/hc/ko/articles/15794579080345" target="_blank" rel="noopener">판매채널별 계정 등록 방법</a></div>
+<h3>A. 네이버 스마트스토어 계정 연결 (8분)</h3>
+<div class="links"><a href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">스마트스토어센터</a><a href="https://support.cafe24.com/hc/ko/articles/7556196513305" target="_blank" rel="noopener">스마트스토어 등록 가이드</a></div>
+<ol class="steps"><li>기존 판매자 계정으로 스마트스토어센터에 로그인한다. 판매자 계정이 없으면 가입/입점 절차가 필요하므로 시연으로 대체한다.</li><li>스토어 관리 및 설정에서 스토어 URL과 API 연동용 판매자 ID를 확인한다.</li><li>API 관리에서 상품·주문 API 대행사를 카페24로 설정한다. 복수 대행사 설정 시 카페24 안내상 첫 번째로 지정해야 한다. 기존 대행 서비스를 이용한다면 변경 전 영향을 확인한다.</li><li>카페24의 마켓 계정 등록에서 스마트스토어 선택 → 스토어 주소와 API 연동용 판매자 ID 입력 → 인증하기 → 연동 정보 검토 → 저장을 진행한다.</li><li>마켓 계정 목록에서 연결 되었는지 확인한다. 계정 비밀번호, 인증번호, 시크릿은 강사에게도 공유하지 않는다.</li></ol>
+<div class="note">카페24 연동을 이용할 경우 직접 개발용 네이버 커머스 API 개발업체 애플리케이션과 고정 호출 IP를 별도로 만들 필요는 없습니다. 대신 판매자 측에서 카페24 대행 권한을 허용해야 합니다.</div>
+<h3>B. 쿠팡 판매자 계정 연결 (8분)</h3>
+<div class="links"><a href="https://wing.coupang.com/" target="_blank" rel="noopener">쿠팡 WING</a><a href="https://support.cafe24.com/hc/ko/articles/7556127313305" target="_blank" rel="noopener">쿠팡 계정 등록 가이드</a><a href="https://support.cafe24.com/hc/ko/articles/47164615495577" target="_blank" rel="noopener">쿠팡 연동업체 설정 안내</a></div>
+<ol class="steps"><li>쿠팡 WING 판매자 계정에 로그인한다. 판매자 가입 및 입점이 먼저 완료되어야 한다.</li><li>판매자정보 → 추가판매정보 → OPEN API 연동업체에서 카페24를 선택한다. 기존 연동업체가 있다면 먼저 기존 서비스와 충돌하지 않는지 확인한다. 쿠팡의 연동업체는 한 곳만 허용되는 정책이 안내되어 있다.</li><li>공식 등록 안내에 따라 업체코드, Access Key, Secret Key 등 필요한 인증 정보를 발급 또는 확인한다.</li><li>카페24 마켓플러스에서 쿠팡을 선택하고 해당 화면이 요구하는 정보만 입력한다. 연동 인증 정보는 다른 사람 또는 AI 채팅에 보내지 않는다.</li><li>저장 후 계정 연결 상태를 확인한다. 인증키 만료 시 공식 안내에 따라 갱신한다. 상품 신규 판매는 쿠팡 승인 절차가 있을 수 있다.</li></ol>
+<h3>C. 기존 상품 가져오기 및 매칭 (9분)</h3>
+<div class="links"><a href="https://support.cafe24.com/hc/ko/articles/13561533585945" target="_blank" rel="noopener">마켓 상품 가져오기</a><a href="https://support.cafe24.com/hc/ko/articles/62755811477913" target="_blank" rel="noopener">가져오기와 상품 관리 방식 비교</a></div>
+<ol class="steps"><li>마켓플러스 상품 메뉴에서 마켓 상품 가져오기를 선택한다.</li><li>스마트스토어 또는 쿠팡 계정에서 기존 상품 1개만 선택하여 가져오기 요청을 한다.</li><li>가져오기 현황에서 성공 여부를 확인한 뒤 상품 매칭 메뉴로 이동한다.</li><li>자사몰 상품이 이미 있으면 동일 상품과 매칭한다. 없으면 새 자사몰 상품으로 등록할 초안을 확인한다.</li><li>상품명·대표 이미지·옵션·기본 판매가·재고·배송비·할인 조건·상품고시정보를 원본과 비교한다. 실제 반영은 검수 후 사람이 진행한다.</li></ol>
+<div class="warn"><strong>중복 등록 예방:</strong> 전체 상품을 한 번에 전송하지 않습니다. 기존 상품의 리뷰나 판매 이력을 새 상품으로 옮길 수 있다고 가정하지 말고 반드시 상품 ID와 옵션을 대조합니다. 카페24 안내에 따르면 가져오기 시 할인가와 배송비가 자사몰로 전송되지 않고 마켓플러스 내에만 저장되는 경우가 있으므로 별도 설정을 확인하세요.</div>
+<div class="fallback"><strong>판매자 계정이 없는 수강생:</strong> 아래 가상 상품 자료를 사용하여 네이버·쿠팡 계정 준비 항목과 상품 매칭 계획표를 작성합니다. 실제 인증은 강사 화면만 보고 따라갑니다.</div>
+<ul class="checklist"><li><label><input data-check="c4" type="checkbox"><span>판매채널 연결 상태를 확인했거나 연결 계획을 작성했다.</span></label></li><li><label><input data-check="c5" type="checkbox"><span>상품 1개의 가져오기·매칭 방법과 중복 위험을 확인했다.</span></label></li></ul>
+</section>
+
+<section id="step4">
+<div class="eyebrow">04 · 55–75분</div><h2>Claude로 상품 분석·상품명·상세페이지 만들기</h2>
+<div class="links"><a href="https://claude.ai/" target="_blank" rel="noopener">Claude 열기</a><a href="https://shopping.naver.com/" target="_blank" rel="noopener">네이버 쇼핑(시장조사)</a><a href="https://www.coupang.com/" target="_blank" rel="noopener">쿠팡(시장조사)</a></div>
+<h3>실습용 가상 상품 카드</h3>
+<p class="small">아래 값은 교육 예시이며 실제 판매 사실이나 가격이 아닙니다. 실제 사업자는 자신의 확인된 정보로 대체합니다.</p>
+<div class="table-wrap"><table><thead><tr><th>정보</th><th>가상 예시</th><th>나의 상품</th></tr></thead><tbody><tr><td>상품명 / 분류</td><td>AI 학습 기록 노트 세트 / 문구</td><td>직접 입력</td></tr><tr><td>구성</td><td>A5 기록 노트 1권, 스티커 1장</td><td>직접 입력</td></tr><tr><td>가격 / 재고</td><td>12,000원 / 10개</td><td>직접 입력</td></tr><tr><td>대상 및 사용</td><td>AI 실습 내용을 기록하는 학습자</td><td>직접 입력</td></tr><tr><td>배송·반품</td><td>확인 후 입력(미확정)</td><td>실제 정책 확인</td></tr><tr><td>차별점</td><td>실습 기록을 정리하는 페이지 구성</td><td>검증된 사실만 입력</td></tr></tbody></table></div>
+<h3>실습 3. 고객과 경쟁상품 분석 (6분)</h3>
+<p>공개 상품의 가격·구성·제목을 각각 2개 정도 눈으로 비교합니다. 검색 결과의 실제 URL이나 직접 확인한 사실을 함께 입력하세요. 경쟁사 사진·상세페이지를 복제하거나 허위 리뷰를 생성하지 않습니다.</p>
+<div class="prompt"><div class="prompt-head">프롬프트 01 · 상품 분석<button class="copy" type="button">복사</button></div><pre>너는 소상공인의 상품 기획 컨설턴트야.
+아래 상품의 고객층, 고객이 해결하고 싶은 문제, 구매 선택 기준, 우리 상품의 검증 가능한 차별점을 분석해 줘.
+
+[내 상품 정보]
+상품명:
+카테고리:
+가격:
+구성·규격:
+사용 고객:
+특징:
+[내가 직접 확인한 경쟁 상품 정보]
+상품 A:
+상품 B:
+
+1. 고객 유형 2개
+2. 경쟁 상품과 비교할 기준 5개
+3. 차별화 포인트 3개
+4. 검색 키워드 후보 10개
+5. 상세페이지에서 강조할 사실
+표로 정리해 줘.
+확인하지 않은 시장 규모, 판매량, 후기, 상품 성능과 키워드 검색량은 추측하지 말고 검증 필요로 표시해 줘.</pre></div>
+<h3>실습 4. 상품명 최적화 (5분)</h3>
+<div class="prompt"><div class="prompt-head">프롬프트 02 · 채널별 상품명<button class="copy" type="button">복사</button></div><pre>앞에서 분석한 내 상품을 바탕으로 상품명 후보를 만들어 줘.
+자사몰용 3개, 네이버 스마트스토어용 3개, 쿠팡용 3개를 제안해 줘.
+
+실제 상품 종류와 핵심 특징을 자연스럽게 포함하고, 무관한 인기 검색어·타사 브랜드·과장된 최상급 표현·중복 키워드는 제외해 줘. 각 후보에 추천 이유를 한 줄로 작성해 줘.
+각 채널의 최신 상품명 정책과 길이 제한은 실제 판매자센터에서 확인할 항목으로 표시해 줘. 확인되지 않은 검색량이나 노출 효과는 단정하지 마.</pre></div>
+<h3>실습 5. 상세페이지 원고 (9분)</h3>
+<div class="prompt"><div class="prompt-head">프롬프트 03 · 상세페이지 기획 및 원고<button class="copy" type="button">복사</button></div><pre>아래 확인된 상품 정보로 카페24, 스마트스토어, 쿠팡에 활용할 상세페이지 원고를 만들어 줘.
+
+상품명:
+브랜드:
+가격:
+구성 및 규격:
+사용 방법:
+재질·원산지·제조 정보:
+배송비·배송 기간:
+반품 및 교환 조건:
+실제 사진 설명:
+
+구성 순서:
+1. 메인 헤드라인과 한 줄 소개
+2. 고객의 필요와 상품의 해결 방법
+3. 제품 특징 3가지
+4. 사용 장면과 사용 방법
+5. 실제 구성품·크기·재질을 정리한 표
+6. 포장·배송·교환 안내
+7. 자주 묻는 질문 4개
+8. 구매 안내 문구
+9. 상세페이지용 이미지 5컷의 구성안
+
+확인하지 않은 정보는 [확인 필요]로 표시하고, 허위 후기·인증·효능·재고·배송 기간은 만들지 마. 상품고시정보, 필수 표시, 채널별 금지 표현은 판매자센터에서 검토할 항목으로 분리해 줘. 복사해 편집할 수 있도록 제목과 본문을 구분해 줘.</pre></div>
+<div class="teacher"><strong>강사 멘트:</strong> “AI는 원고를 만들어 주지만 상품의 실제 소재, 규격, 인증, 배송 약속은 판매자가 책임지고 검증해야 합니다.”</div>
+<ul class="checklist"><li><label><input data-check="c6" type="checkbox"><span>상품 분석 결과와 상품명 후보를 작성했다.</span></label></li><li><label><input data-check="c7" type="checkbox"><span>상세페이지 원고에서 확인되지 않은 정보를 표시했다.</span></label></li></ul>
+</section>
+
+<section id="step5">
+<div class="eyebrow">05 · 75–90분</div><h2>생성형 AI로 상품 이미지와 홍보 콘텐츠 제작</h2>
+<div class="links"><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 이미지 생성</a><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva 편집</a></div>
+<h3>실습 6. 상품 이미지 제작 (8분)</h3>
+<p>실제 상품 사진을 업로드해 배경·조명·여백을 개선합니다. 실제 상품이 없는 연습은 가상 이미지라고 명확히 표시하고 판매 상품 이미지로 사용하지 않습니다.</p>
+<div class="tiles"><div class="tile"><strong>대표 이미지</strong><p>상품 본체가 잘 보이는 정면, 깔끔한 배경</p></div><div class="tile"><strong>사용 장면</strong><p>실제 사용 맥락을 이해할 수 있는 연출</p></div><div class="tile"><strong>상세 설명</strong><p>구성품, 규격, 특징을 설명할 이미지</p></div></div>
+<div class="prompt"><div class="prompt-head">프롬프트 04 · 실제 상품 사진 개선<button class="copy" type="button">복사</button></div><pre>첨부한 실제 상품 사진을 바탕으로 쇼핑몰 대표 사진을 만들어 줘.
+상품의 형태, 색상, 재질, 개수, 구성품, 로고, 라벨은 원본과 동일하게 유지해.
+밝은 자연광, 깨끗한 흰색 또는 은은한 크림색 배경, 제품의 전체 형태가 보이는 중앙 구도, 자연스러운 그림자로 연출해 줘.
+실제 없는 구성품, 장식, 기능, 문구를 추가하지 마.
+정사각형 구도를 우선 제안하되, 등록 전 각 판매채널의 최신 이미지 규격과 대표 이미지 정책을 확인할 수 있도록 안내해 줘.
+원본 상품과 달라진 부분이 있다면 수정할 부분을 알려 줘.</pre></div>
+<p>Canva에서 디자인 만들기 → 필요한 이미지 비율 선택 → 사진 업로드 → 여백과 배경 정리 → PNG/JPG로 저장합니다. 상품 대표 사진과 홍보 배너는 목적이 다른 결과물로 제작합니다.</p>
+<h3>실습 7. SNS 홍보 콘텐츠 제작 (7분)</h3>
+<div class="prompt"><div class="prompt-head">프롬프트 05 · 상품 홍보 콘텐츠<button class="copy" type="button">복사</button></div><pre>다음의 검증된 상품 정보를 이용해서 인스타그램 게시글 1개, 블로그 소개글 1개, 20초 숏츠 대본 1개를 작성해 줘.
+상품명:
+대상 고객:
+확인된 장점:
+가격:
+구매 링크:
+브랜드 말투:
+판매 기간 및 혜택(확인된 경우만):
+
+인스타그램: 첫 문장, 핵심 정보, 구매 안내, 관련 해시태그 5개.
+블로그: 고객이 궁금해할 제목, 특징, 사용법, 상품 링크.
+숏츠: 시간 구간별 화면·자막·내레이션.
+허위 후기, 과장된 효과, 확인되지 않은 할인율·기간·재고는 쓰지 말고 개인 정보도 포함하지 마. 실제 판매 링크를 넣기 전에는 [구매 링크 확인]이라고 표시해 줘.</pre></div>
+<div class="note">파일명 예시: product-main.jpg / sns-feed.png / detail-copy.txt. 이미지에 들어가는 실제 상품명 및 가격은 사람이 검토합니다. 광고용 이미지가 실제 상품과 다르면 수정하거나 연출 이미지라는 사실을 명확히 표시합니다.</div>
+<ul class="checklist"><li><label><input data-check="c8" type="checkbox"><span>상품 대표 이미지 또는 이미지 제작 프롬프트를 완성했다.</span></label></li><li><label><input data-check="c9" type="checkbox"><span>홍보 게시글 또는 숏츠 대본을 완성했다.</span></label></li></ul>
+</section>
+
+<section id="step6">
+<div class="eyebrow">06 · 90–105분</div><h2>Claude 크롬 확장으로 반복 업무 자동화</h2>
+<p>Claude in Chrome은 사이트 내용을 읽고, 브라우저에서 클릭·탐색·입력 등을 보조할 수 있습니다. 사이트 정책과 권한 제한에 따라 실제 동작 여부가 다르므로 카페24, 스마트스토어 또는 쿠팡에서 무조건 작동한다고 가정하지 않습니다.</p>
+<div class="links"><a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">Claude 크롬 확장 설치</a><a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" target="_blank" rel="noopener">공식 설치 및 사용 안내</a><a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" target="_blank" rel="noopener">안전 사용 안내</a><a href="https://claude.ai/" target="_blank" rel="noopener">Claude 채팅 대체 실습</a></div>
+<h3>실습 8. 확장 프로그램 설치 및 실행 (5분)</h3>
+<ol class="steps"><li>Google Chrome에서 공식 확장 링크를 열고 게시자가 Claude(Anthropic 공식 서비스)인지 확인한다.</li><li>Chrome에 추가 → 설치 → 툴바 퍼즐 모양에서 고정 → Claude 로그인 순서로 진행한다.</li><li>강사가 준비한 카페24 데모 페이지 또는 공개 상품 페이지를 열고 사이드 패널을 켠다.</li><li>가능하면 작업마다 확인하는 권한 모드를 선택한다. 고객 주문·주소·전화번호가 있는 페이지는 열지 않는다.</li></ol>
+<h3>실습 9. 상품 등록 입력값 검수 및 초안 작성 (10분)</h3>
+<div class="prompt"><div class="prompt-head">프롬프트 06 · 읽기 전용 상품페이지 검수<button class="copy" type="button">복사</button></div><pre>현재 내가 열어 둔 실습용 상품 페이지를 읽기 전용으로 확인해 줘.
+상품명, 판매가, 이미지, 옵션, 재고, 상품 설명, 배송·교환 안내 항목이 보이는지 점검표로 정리해.
+누락되었거나 확인이 필요한 항목을 표시하고 개선 문구를 제안해 줘.
+다른 사이트로 이동하거나 관리자 설정을 변경하지 마.
+버튼 클릭, 저장, 게시, 상품 전송, 주문 조회는 하지 마.
+개인정보 또는 인증 정보가 보이면 작업을 중지해 줘.</pre></div>
+<div class="prompt"><div class="prompt-head">프롬프트 07 · 비공개 상품 초안 입력(권한 허용 시)<button class="copy" type="button">복사</button></div><pre>현재 열린 페이지는 내가 직접 관리하는 비공개 실습용 상품 등록 화면이야.
+내가 붙여 넣은 확인된 상품명과 상세설명만 해당 입력란에 채워 넣을 준비를 해 줘.
+작업하기 전 입력할 필드와 값을 먼저 보여 줘. 내가 승인한 경우에만 그 필드에 입력해.
+가격, 수량, 재고, 옵션, 할인, 배송, 계정, API 설정은 변경하지 마.
+저장·상품 등록·공개·판매채널 전송 버튼은 절대로 누르지 말고 입력 상태에서 멈춰 줘.
+예상과 다른 화면이 나오거나 권한이 부족하면 중지하고 알려 줘.
+
+[내가 확인한 상품명]
+[내가 확인한 상품 상세설명]</pre></div>
+<div class="warn"><strong>자동화 금지 및 확인:</strong> AI가 판매자 비밀번호·API 키·고객 주문 개인정보를 취급하도록 하지 않습니다. 결제, 주문 처리, 가격/재고 변경, 상품 공개, 삭제, 고객 메시지 발송은 자동 실행시키지 않습니다. 판매채널의 자동화 정책을 준수하고 최종 저장은 사람이 검수한 후 직접 결정합니다.</div>
+<div class="fallback"><strong>확장 프로그램 작동 실패/무료 계정:</strong> 화면에서 개인정보를 제외한 상품명·설명을 직접 복사하여 Claude 채팅에 붙여 넣습니다. 프롬프트 06으로 점검표를 만들고 본인이 필요한 필드만 직접 수정합니다. 이 역시 반복 작업의 중요한 부분을 줄이는 자동화 보조 방식입니다.</div>
+<ul class="checklist"><li><label><input data-check="c10" type="checkbox"><span>Claude가 할 일과 하지 않을 일을 구분했다.</span></label></li><li><label><input data-check="c11" type="checkbox"><span>상품 등록 검수 결과를 확인했다(확장 또는 수동 방식).</span></label></li></ul>
+</section>
+
+<section id="step7">
+<div class="eyebrow">07 · 105–115분</div><h2>상품·가격·재고 연동과 자체 도메인 확인</h2>
+<h3>실습 10. 상품 연동 설정 확인 (6분)</h3>
+<div class="links"><a href="https://support.cafe24.com/hc/ko/articles/62707183903897" target="_blank" rel="noopener">마켓 판매가·재고·상품 연동 공식 안내</a><a href="https://support.cafe24.com/hc/ko/articles/7556113264665" target="_blank" rel="noopener">자사몰 상품을 마켓으로 전송</a><a href="https://support.cafe24.com/hc/ko/articles/7556232459417" target="_blank" rel="noopener">쿠팡 상품 승인 안내</a></div>
+<div class="table-wrap"><table><thead><tr><th>검수 항목</th><th>확인할 내용</th><th>주의 사항</th></tr></thead><tbody>
+<tr><td>상품 매칭</td><td>한 상품의 카페24·네이버·쿠팡 상품 ID 대조</td><td>중복 등록 방지, 기존 리뷰 이력 유지 확인</td></tr>
+<tr><td>상품명·이미지</td><td>어느 채널에 어떤 값을 전송할지 선택</td><td>채널별 필수 규격·정책</td></tr>
+<tr><td>판매가·할인</td><td>자사몰 기준 또는 채널별 설정 확인</td><td>수수료, 할인, 배송비 분리</td></tr>
+<tr><td>옵션·재고</td><td>동일 옵션과 수량 매칭, 품절 정책 확인</td><td>과판매·재고 불일치 예방</td></tr>
+<tr><td>주문·배송</td><td>수집 및 상태 연동 범위 확인</td><td>실제 주문 정보 화면은 AI에 공유 금지</td></tr>
+<tr><td>승인/반영</td><td>테스트 상품 1개에서 전송·반영 결과 확인</td><td>심사나 동기화에 시간이 걸릴 수 있음</td></tr>
+</tbody></table></div>
+<p>마켓플러스의 계정별 연동 설정에서 자동 등록 및 수정 적용 범위를 확인합니다. 카페24가 관리 원본이 되는지, 채널별 별도 값이 유지되는지 구분하고 대량 자동등록을 켜기 전 기존 상품과 충돌 여부를 확인합니다. 수업 중에는 설정 화면 확인을 원칙으로 하며 실제 전송은 권한을 가진 운영자가 검토 후 진행합니다.</p>
+<h3>실습 11. 자체 도메인 연결 안내 (4분)</h3>
+<div class="links"><a href="https://support.cafe24.com/hc/ko/articles/7671653239193" target="_blank" rel="noopener">보유 도메인 연결 공식 안내</a><a href="https://support.cafe24.com/hc/ko/articles/17086355605785" target="_blank" rel="noopener">연결 실패 FAQ</a></div>
+<p class="route">카페24 관리자 → 쇼핑몰 설정 → 기본 설정 → 쇼핑몰 정보 → 도메인 설정 → 보유 도메인 연결하기</p>
+<ol class="steps"><li>먼저 기본 제공 쇼핑몰 주소에서 접속과 디자인을 확인한다.</li><li>보유한 도메인을 입력하고 연결할 쇼핑몰을 선택한 뒤 해당 도메인의 DNS 변경 안내를 확인한다.</li><li>도메인을 등록한 업체에서 연결에 필요한 레코드 또는 네임서버 설정을 확인한다. 기존 사이트와 이메일을 사용하는 전체 도메인의 네임서버를 무작정 바꾸지 않는다.</li><li>DNS 반영과 HTTPS 인증서 적용 이후 새 주소에서 PC·모바일 화면을 확인한다.</li></ol>
+<div class="note"><strong>코아랩 예시:</strong> shopping.coalab.co.kr은 현재 사용 중인 사이트 주소이므로, 기존 사이트를 백업하고 테스트 주소에서 카페24 쇼핑몰을 검증한 뒤 전환 여부를 결정합니다. 이미 GitHub로 만든 디자인은 카페24 테마 구성에 맞춰 별도 적용하거나 기존 사이트의 구매 링크로 연결할 수 있습니다. 자동으로 같은 디자인이 옮겨지는 것은 아닙니다.</div>
+<ul class="checklist"><li><label><input data-check="c12" type="checkbox"><span>연동 대상과 적용 범위를 확인했다.</span></label></li><li><label><input data-check="c13" type="checkbox"><span>기존 주소 유지 또는 자체 도메인 연결 계획을 작성했다.</span></label></li></ul>
+</section>
+
+<section id="step8">
+<div class="eyebrow">08 · 115–120분</div><h2>최종 결과물 및 다음 운영 계획</h2>
+<h3>수강생 제출 또는 공유 (3분)</h3>
+<ul class="checklist"><li><label><input data-check="c14" type="checkbox"><span>쇼핑몰 미리보기 주소 또는 기본 디자인·브랜드 정보 캡처</span></label></li><li><label><input data-check="c15" type="checkbox"><span>상품 분석표, 상품명 후보, 상세페이지 원고 1개</span></label></li><li><label><input data-check="c16" type="checkbox"><span>대표 이미지 또는 가상 이미지 프롬프트, 홍보 문구 1개</span></label></li><li><label><input data-check="c17" type="checkbox"><span>스마트스토어·쿠팡 연동 상태 또는 계정 준비/연동 계획</span></label></li><li><label><input data-check="c18" type="checkbox"><span>반복 업무 중 앞으로 AI로 보조할 업무 한 가지</span></label></li></ul>
+<h3>30초 발표 (2분)</h3>
+<p>“저는 [상품]을 [고객층]에게 판매할 예정입니다. 카페24를 중심으로 [판매채널]과 연결하고 [반복 업무]를 Claude로 보조하겠습니다.”</p>
+<div class="note"><strong>수업 후 추천 운영 순서:</strong> 상품 1개 테스트 → 가격·옵션·재고 비교 → 결제·배송·반품 정책 확인 → 승인 및 반영 확인 → 상품 5개 확대 → 운영 로그 점검 → 점진적 자동화 확대.</div>
+<div class="teacher"><strong>평가 기준(강사):</strong> 쇼핑몰 기본 설정 20점, 상품·판매채널 연동 이해 30점, 상품 콘텐츠 25점, 이미지·홍보 콘텐츠 15점, 안전한 AI 사용 및 검수 10점. 실제 입점 심사 완료 여부 대신 계획과 검수 이해도를 평가한다.</div>
+<button class="copy" type="button" id="resetChecks">진행 체크 초기화</button>
+</section>
+<section id="resources">
+<div class="eyebrow">바로가기</div><h2>수업에 필요한 공식 사이트와 매뉴얼</h2>
+<div class="grid"><div><h3>쇼핑몰 · 판매채널</h3><ul class="reference">
+<li><a href="https://www.cafe24.com/" target="_blank" rel="noopener">카페24 공식 홈페이지</a></li>
+<li><a href="https://eclogin.cafe24.com/" target="_blank" rel="noopener">카페24 쇼핑몰 관리자</a></li>
+<li><a href="https://d.cafe24.com/" target="_blank" rel="noopener">카페24 디자인센터</a></li>
+<li><a href="https://sell.smartstore.naver.com/" target="_blank" rel="noopener">네이버 스마트스토어 판매자센터</a></li>
+<li><a href="https://wing.coupang.com/" target="_blank" rel="noopener">쿠팡 WING 판매자센터</a></li>
+<li><a href="https://apicenter.commerce.naver.com/ko" target="_blank" rel="noopener">네이버 커머스 API센터(직접 연동 참고)</a></li></ul></div>
+<div><h3>생성형 AI</h3><ul class="reference">
+<li><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a></li>
+<li><a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">Claude 공식 확장 프로그램</a></li>
+<li><a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" target="_blank" rel="noopener">설치 및 이용 플랜 안내</a></li>
+<li><a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely" target="_blank" rel="noopener">안전한 브라우저 사용</a></li>
+<li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></li><li><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></li><li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a></li>
+</ul></div></div>
+<h3>카페24 공식 실습 안내</h3>
+<ul class="reference">
+<li><a href="https://support.cafe24.com/hc/ko/articles/7668252096793" target="_blank" rel="noopener">쇼핑몰 시작하기</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/13440374987289" target="_blank" rel="noopener">마켓계정등록 및 관리</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/15794579080345" target="_blank" rel="noopener">마켓별 계정 등록 가이드</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/7556196513305" target="_blank" rel="noopener">스마트스토어 계정 등록</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/7556127313305" target="_blank" rel="noopener">쿠팡 계정 등록</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/13561533585945" target="_blank" rel="noopener">마켓에서 상품 가져오기</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/62755811477913" target="_blank" rel="noopener">마켓 상품 관리와 가져오기 방식</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/62707183903897" target="_blank" rel="noopener">마켓 판매가·재고·상품 연동</a></li>
+<li><a href="https://support.cafe24.com/hc/ko/articles/7671653239193" target="_blank" rel="noopener">도메인 연결</a></li></ul>
+<p class="small">공식 안내 확인일: 2026년 12월 19일. 실제 화면의 메뉴명, 요금, 권한, API 인증 방식 및 지원 범위는 계정 상태와 서비스 정책에 따라 달라질 수 있으므로 연결 시 공식 안내를 재확인합니다.</p>
+</section>
+<footer class="footer">COALAB · 소상공인 생성형 AI 실무교육 · 2026.12.20</footer>
+</main>
+<script>
+const checks=[...document.querySelectorAll('[data-check]')];
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function update(){const done=checks.filter(c=>c.checked).length;document.getElementById('progressText').textContent='실습 완료 '+done+' / '+checks.length;document.getElementById('progressBar').style.width=(done/checks.length*100)+'%'}
+checks.forEach(c=>{c.checked=safeGet('coalab-sales-'+c.dataset.check)==='1';c.addEventListener('change',()=>{safeSet('coalab-sales-'+c.dataset.check,c.checked?'1':'0');update()})});update();
+document.getElementById('resetChecks').addEventListener('click',()=>{if(confirm('이 교재의 진행 체크를 초기화할까요?')){checks.forEach(c=>{c.checked=false;safeSet('coalab-sales-'+c.dataset.check,'0')});update()}});
+document.querySelectorAll('.prompt .copy').forEach(b=>{b.addEventListener('click',async()=>{const s=b.closest('.prompt').querySelector('pre').textContent;let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}if(ok){b.textContent='복사 완료';setTimeout(()=>b.textContent='복사',1600)}else{b.textContent='텍스트를 직접 선택해 복사';setTimeout(()=>b.textContent='복사',2400)}})});
+const links=[...document.querySelectorAll('.side-nav a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));function active(){let i=0;for(let n=0;n<secs.length;n++)if(secs[n].getBoundingClientRect().top<=180)i=n;links.forEach((a,n)=>{a.classList.toggle('active',n===i);if(n===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}window.addEventListener('scroll',active,{passive:true});active();
+</script>
+</body>
+</html>
